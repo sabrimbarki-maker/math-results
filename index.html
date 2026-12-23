@@ -145,6 +145,70 @@ ol { list-style-type: arabic-indic; }
 .view .map button[aria-pressed="true"] { background: var(--tone); border-color: var(--tone); color: #fff; }
 .view .map button[aria-pressed="true"] b { color: #fff; }
 .head .school { font-size: 16px; }
+.pnote { margin: 8px 0 4px; font-size: 16px; color: var(--muted); }
+
+/* محلل النتائج */
+.ta { --tone: #7A1F3D; --stripe: #7A1F3D; }
+.steps { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.steps[hidden] { display: none; }
+.steps button { font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; color: #6B7280; }
+.steps button[data-k="none"] { opacity: .75; }
+.steps button[data-k="ok"] { background: #E0F2D8; border-color: #70AD47; color: #24541A; }
+.steps button[data-k="bad"] { background: #FDE0E0; border-color: #E53935; color: #8A1212; }
+.steps button[data-k="warn"] { background: #FFF0C2; border-color: #E0A800; color: #6B4A00; }
+.steps button[aria-current="step"] { font-weight: 700; opacity: 1; box-shadow: 0 0 0 3px var(--tone); }
+.steps button:focus-visible { outline: 2px solid #1F4E79; outline-offset: 4px; }
+.steps i { font-style: normal; font-weight: 700; margin-right: 6px; }
+.phint { font-size: 13px; color: var(--muted); align-self: center; }
+.anid { font-size: 17px; font-weight: 700; color: var(--tone); margin: 0 0 12px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; }
+@media (min-width: 900px) { #an1 .fgrid { grid-template-columns: 1.7fr .8fr .9fr 1fr 1.2fr; } }
+@media (min-width: 420px) and (max-width: 899px) { #an1 .fgrid .fld:first-child { grid-column: 1 / -1; } }
+.fld label, .fld .lbl { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.fld input, .fld select, .pbox { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #B9B4A6; border-radius: 8px; background: #fff; color: var(--ink); }
+.fld input:focus, .fld select:focus, .pbox:focus { outline: 2px solid var(--tone); outline-offset: 0; }
+.fld select.ready { background: #E0F2D8; border-color: #70AD47; color: #24541A; font-weight: 700; }
+#an_grade option { background: #fff; color: #14213D; font-weight: 400; }
+#an_grade option.ready { background: #CFEBC2; color: #24541A; font-weight: 700; }
+.msg.no { background: #F1EDE3; color: var(--ink); }
+.tot { display: block; padding: 9px 10px; border: 1px dashed #B9B4A6; border-radius: 8px; font-weight: 700; color: var(--tone); min-height: 45px; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid var(--tone); background: var(--panel); color: var(--tone); border-radius: 10px; padding: 9px 18px; }
+.btn.main { background: var(--tone); color: #fff; }
+.btn:hover, .btn:focus-visible { box-shadow: 0 3px 10px rgba(20,33,61,.2); outline: none; }
+.msg { border-radius: 10px; padding: 10px 14px; margin: 12px 0 0; font-size: 14px; line-height: 1.8; white-space: pre-line; }
+.msg:empty { display: none; }
+.msg.bad { background: #FDE8E8; color: #8A1212; }
+.msg.warn { background: #FFF3D1; color: #6B4A00; }
+.msg.ok { background: #E6F4E1; color: #24541A; }
+.card + .card.an { margin-top: 14px; }
+.gscroll { scroll-padding: 52px 300px 16px 24px; overflow: auto; max-height: 68vh; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.gt { width: auto; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.gt th, .gt td { padding: 0; text-align: center; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); background: #fff; }
+.gt thead th { position: sticky; top: 0; z-index: 3; background: #F1EDE3; color: var(--ink); padding: 5px 4px; font-size: 12px; white-space: nowrap; }
+.gt thead small { display: block; color: var(--muted); font-weight: 400; }
+.gt .no { min-width: 30px; color: var(--muted); }
+.gt .nm { position: sticky; right: 0; z-index: 2; min-width: 290px; }
+.gt thead .nm { z-index: 4; }
+.gt input, .gt select { font: inherit; border: 0; background: transparent; color: var(--ink); width: 100%; padding: 6px 4px; text-align: center; }
+.gt .nm input, .gt .tx input { text-align: right; padding: 6px 8px; }
+.gt .mk { min-width: 40px; width: 40px; }
+.gt .st { min-width: 170px; padding: 0 8px; text-align: right; font-size: 12px; }
+.gt .tx { min-width: 150px; } .gt .lg { min-width: 230px; } .gt .opt { min-width: 104px; }
+.gt input:focus, .gt select:focus { outline: 2px solid var(--tone); outline-offset: -2px; }
+.gt tr:focus-within td { background: #DCEBFA; } .gt thead th.cur { background: #1F4E79; color: #fff; } .gt thead th.cur small { color: #fff; }
+.gt td.miss, .gt tr:focus-within td.miss { background: #FFE9A8; } .gt td.err, .gt tr:focus-within td.err { background: #F9B4B4; }
+.gt td input:focus { background: #fff; }
+.gt .st.e { color: #A31515; font-weight: 700; } .gt .st.w { color: #7A5400; } .gt .st.k { color: #2F6B22; }
+.gt td.ro { padding: 6px 6px; }
+#an_tools[hidden] { display: none; }
+.priv { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+@media (max-width: 560px) { .gt .nm { min-width: 140px; } .gscroll { scroll-padding-right: 150px; } }
+@media print { .printing .wrap, body.printing .wrap { padding: 0; } body.printing .wrap { max-width: 690px; margin: 0 auto; } .steps { display: none !important; } .printing .card { padding: 10px 14px; } .printing .head { margin-bottom: 4px; } .printing .take { font-size: 16px; margin: 4px 0 8px; } .printing .kpis { grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 0; } .printing .kpi .val { font-size: 23px; margin: 0; } .printing .kpi .lab, .printing .kpi .note { font-size: 10px; } .printing .hint { margin-bottom: 6px; font-size: 12px; } .printing .legend { margin-top: 2px; font-size: 11px; } .printing td, .printing th { padding: 2px 8px; line-height: 1.35; } .printing .pill { padding: 0 9px; font-size: 11px; line-height: 1.35; } .printing thead { display: table-header-group; } .printing [data-pane="k4"] .hint { display: none; } #an_tools { display: none !important; } .printing .card { box-shadow: none; } .printing .pane { break-inside: avoid; margin-bottom: 9px; } .printing #detail, .printing .homebtn { display: none; } .printing table { font-size: 12px; } .printing tr { break-inside: avoid; } @page { size: A4; margin: 12mm; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.bks { display: flex; flex-wrap: wrap; gap: 8px; }
+.tohome { font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--tone); background: var(--panel); color: var(--tone); border-radius: 10px; padding: 8px 16px; }
+.tohome:hover, .tohome:focus-visible { background: var(--tone); color: #fff; outline: none; }
+@media print { .tohome { display: none !important; } }
 </style>
 </head>
 <body>
@@ -167,6 +231,7 @@ ol { list-style-type: arabic-indic; }
     <div class="home">
       <button type="button" class="homebtn t3" data-open="g6"><b>الصف السادس</b><span>السادس&nbsp;/&nbsp;٣ والسادس&nbsp;/&nbsp;٤ والمقارنة بين الصفين</span><i class="go">افتح ←</i></button>
       <button type="button" class="homebtn t8" data-open="g8"><b>الصف الثامن</b><span>الثامن&nbsp;/&nbsp;٤</span><i class="go">افتح ←</i></button>
+      <button type="button" class="homebtn ta" data-open="an"><b>محلل النتائج</b><span>أدخل درجات شعبتك في الرياضيات ليظهر تحليلها بالشكل نفسه</span><i class="go">افتح ←</i></button>
     </div>
   </div>
 
@@ -208,9 +273,64 @@ ol { list-style-type: arabic-indic; }
     </section>
   </div>
 
+  <div class="view ta" id="v-an" hidden>
+    <div class="stripe"></div>
+    <div class="topbar"><h2>محلل النتائج</h2><button type="button" class="back">رجوع إلى الصفحة الرئيسية</button></div>
+    <nav class="steps" id="an_steps" aria-label="خطوات المحلل"></nav>
+    <p class="anid" id="an_id"></p>
+
+    <div id="an1">
+      <section class="card">
+        <div class="fgrid">
+          <div class="fld"><label for="an_grade">الصف</label><select id="an_grade"></select></div>
+          <div class="fld"><label for="an_section">الشعبة</label><input id="an_section" autocomplete="off" placeholder="مثال: ٣"></div>
+          <div class="fld"><label for="an_sem">الفصل الدراسي</label><select id="an_sem"><option>الأول</option><option>الثاني</option></select></div>
+          <div class="fld"><label for="an_year">العام الدراسي</label><select id="an_year"><option>٢٠٢٦/٢٠٢٧</option><option>٢٠٢٧/٢٠٢٨</option><option>٢٠٢٨/٢٠٢٩</option></select></div>
+          <div class="fld"><label for="an_teacher">معلم المادة</label><input id="an_teacher" autocomplete="off" placeholder="أ. ..."></div>
+        </div>
+        <div class="msg" id="an_ready" role="status"></div>
+        <div class="msg bad" id="an1_msg" role="alert"></div>
+        <div class="acts"><button type="button" class="btn main" id="an1_next">التالي</button><button type="button" class="btn" id="an_open">فتح ملف محفوظ</button><input type="file" id="an_file" accept=".json,application/json" hidden></div>
+        <p class="priv">الأسماء والدرجات تبقى في جهازك، ولا تُرسل إلى الإنترنت.</p>
+      </section>
+    </div>
+
+    <div id="an2" hidden>
+      <section class="card">
+        <h2>مفردات الامتحان</h2>
+        <p class="hint" id="an2_hint"></p>
+        <div class="fgrid" id="an2_set"><div class="fld"><label for="an_n">عدد المفردات</label><input id="an_n" inputmode="numeric" autocomplete="off"></div><div class="fld"><span class="lbl">مجموع الامتحان</span><output class="tot" id="an_tot"></output></div><div class="fld"><label for="an_exc">يُعد الطالب مجيدًا من درجة (اختياري)</label><input id="an_exc" inputmode="decimal" autocomplete="off"></div></div>
+        <div class="gscroll" style="margin-top:12px"><table class="gt" id="an_items"></table></div>
+        <datalist id="an_axes"></datalist>
+        <div class="msg" id="an2_msg" role="alert"></div>
+        <div class="acts"><button type="button" class="btn main" id="an2_next">التالي</button><button type="button" class="btn" id="an2_back">السابق</button><button type="button" class="btn" id="an_model">حفظ نموذج الامتحان</button></div>
+      </section>
+    </div>
+
+    <div id="an3" hidden>
+      <section class="card">
+        <h2>لصق من Excel</h2>
+        <p class="hint" id="an3_hint"></p>
+        <textarea class="pbox" id="an_paste" rows="4" aria-label="الصق هنا من Excel" placeholder="الصق هنا"></textarea>
+        <div class="msg" id="an_paste_msg" role="alert"></div>
+      </section>
+      <section class="card an">
+        <h2>الأسماء والدرجات</h2>
+        <p class="hint">يمكنك الكتابة في الجدول مباشرة. الخانة الحمراء خطأ، والصفراء ناقصة.</p>
+        <div class="gscroll"><table class="gt" id="an_grid"></table></div>
+        <div class="acts"><button type="button" class="btn" id="an_more">إضافة ٥ أسطر</button></div>
+        <div class="msg" id="an3_msg" role="alert"></div>
+        <div class="acts"><button type="button" class="btn main" id="an_run">حلّل النتائج</button><button type="button" class="btn" id="an3_back">السابق</button><button type="button" class="btn" id="an_save">حفظ العمل في ملف</button><button type="button" class="btn" id="an_clear">مسح البيانات</button></div>
+        <p class="priv">ملف الحفظ فيه أسماء الطلبة ودرجاتهم، فاحفظه في مكان خاص بك.</p>
+      </section>
+    </div>
+  </div>
+
   <div class="view" id="v-class" hidden>
     <div class="stripe"></div>
-    <div class="topbar"><h2 id="cls_title"></h2><button type="button" class="back">رجوع إلى صفحة الصف السادس</button></div>
+    <div class="topbar"><h2 id="cls_title"></h2><div class="bks"><button type="button" class="back">رجوع إلى صفحة الصف السادس</button><button type="button" class="tohome">الصفحة الرئيسية</button></div></div>
+    <nav class="steps" id="an_steps2" aria-label="خطوات المحلل" hidden></nav>
+    <div class="acts" id="an_tools" style="margin:0 0 14px" hidden><button type="button" class="btn main" id="an_print">طباعة التقرير أو حفظه PDF</button><button type="button" class="btn" id="an_save2">حفظ العمل في ملف</button><span class="phint">في نافذة الطباعة: اختر A4، وأزل علامة Headers and footers</span></div>
     <nav class="map" aria-label="أقسام الصف">
       <button type="button" data-go="k1"><b>١</b> الخلاصة</button>
       <button type="button" data-go="k2"><b>٢</b> المستويات</button>
@@ -253,7 +373,7 @@ ol { list-style-type: arabic-indic; }
 
   <div class="view tc" id="v-cmp" hidden>
     <div class="stripe"></div>
-    <div class="topbar"><h2>المقارنة بين الصفين</h2><button type="button" class="back">رجوع إلى صفحة الصف السادس</button></div>
+    <div class="topbar"><h2>المقارنة بين الصفين</h2><div class="bks"><button type="button" class="back">رجوع إلى صفحة الصف السادس</button><button type="button" class="tohome">الصفحة الرئيسية</button></div></div>
     <nav class="map" aria-label="أقسام المقارنة"><button type="button" data-go="c1"><b>١</b> الخلاصة</button><button type="button" data-go="c2"><b>٢</b> المستويات</button><button type="button" data-go="c3"><b>٣</b> توزيع الدرجات</button><button type="button" data-go="c4"><b>٤</b> المهارات</button><button type="button" data-go="c5"><b>٥</b> المفردات ١ – ١٧</button><button type="button" data-go="c6"><b>٦</b> المفردات ١٨ – ٣٣</button><button type="button" data-go="c7"><b>٧</b> الأهداف</button><button type="button" data-go="c8"><b>٨</b> جودة الامتحان</button><button type="button" data-go="c9"><b>٩</b> العلاج</button><button type="button" data-go="c10"><b>١٠</b> المجيدون</button><button type="button" data-go="c11"><b>١١</b> جدول الفروق</button></nav>
     <p class="pick">اختر قسمًا من الخريطة لعرضه.</p>
 <section class="pane cmp" data-pane="c1" hidden><div class="card"><h2 class="ct">السادس&nbsp;/&nbsp;٤ أعلى في المتوسط ونسبة النجاح</h2><p class="ckey"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span></p><div class="cgrid"><div class="card ccard"><div class="lab">متوسط درجات الصف (من ٤٠)</div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#1F4E79">٢٩٫١</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#B4591A">٣٠٫٧</b></div></div><div class="card ccard"><div class="lab">نسبة النجاح (المستويات أ – د)</div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#1F4E79">٨٣٫٣٪</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#B4591A">٩١٫٤٪</b></div></div><div class="card ccard"><div class="lab">الوسيط: نصف الطلبة فوقه</div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#1F4E79">٣٢٫٠</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#B4591A">٣١٫٠</b></div></div><div class="card ccard"><div class="lab">مفردات ضعيفة (إتقان أقل من ٥٠٪)</div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#C62828">٣</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#C62828">٢</b></div></div></div><p class=hint style=margin-top:12px>شمل التحليل ٣٦ طالبًا في السادس&nbsp;/&nbsp;٣ و٣٥ طالبًا في السادس&nbsp;/&nbsp;٤. أعلى درجة ٤٠ في الصفين، وأدنى درجة ٥ و٦.</p></div></section>
@@ -330,10 +450,10 @@ function hbars(box, data, opt) {
 
 function drawHeader() {
   const c = C();
-  $('sub').textContent = `الفصل الدراسي ${c.semester} – العام الدراسي ${c.year} – ${CLS === '8-4' ? 'معلم المادة' : 'إعداد'}: ${c.teacher}`;
+  $('sub').textContent = `الفصل الدراسي ${c.semester} – العام الدراسي ${c.year} – ${CLS === '8-4' || CLS === 'an' ? 'معلم المادة' : 'إعداد'}: ${c.teacher}`;
   const t = $('take'); t.replaceChildren();
   if (!c.hasData) { t.textContent = 'لم تُدخل درجات هذا الصف بعد.'; }
-  else { const b = (s) => el('b', { textContent: s }); t.append('متوسط درجات الصف ', b(fmt(c.stats.mean, 1)), ' من ', b(fmt(c.total)), '، ونسبة النجاح ', b(pct(c.stats.pass_rate, 1)), '، وفي الامتحان ', b(fmt(c.stats.weak_items)), (c.stats.weak_items > 10 ? ' مفردة ضعيفة تحتاج علاجًا.' : ' مفردات ضعيفة تحتاج علاجًا.')); }
+  else { const b = (s) => el('b', { textContent: s }); t.append('متوسط درجات الصف ', b(fmt(c.stats.mean, 1)), ' من ', b(fmt(c.total)), '، ونسبة النجاح ', b(pct(c.stats.pass_rate, 1)), ...(c.stats.weak_items < 3 ? [['، ولا توجد مفردات ضعيفة.', '، وفي الامتحان مفردة واحدة ضعيفة تحتاج علاجًا.', '، وفي الامتحان مفردتان ضعيفتان تحتاجان علاجًا.'][c.stats.weak_items]] : ['، وفي الامتحان ', b(fmt(c.stats.weak_items)), (c.stats.weak_items > 10 ? ' مفردة ضعيفة تحتاج علاجًا.' : ' مفردات ضعيفة تحتاج علاجًا.')])); }
   const s = c.stats;
   $('k_included').textContent = fmt(s.included); $('k_mean').textContent = fmt(s.mean, 1); $('k_median').textContent = fmt(s.median, 1);
   $('k_pass').textContent = pct(s.pass_rate, 1); $('k_alpha').textContent = fmt(s.alpha, 2); $('k_total').textContent = 'من الدرجة الكلية ' + fmt(c.total);
@@ -343,13 +463,14 @@ function drawCharts() {
   const c = C();
   if (!c.hasData) { ['levels', 'dist', 'items', 'groups'].forEach((id) => emptyMsg($(id))); }
   else {
-    hbars($('levels'), c.levels.map((r) => ({ label: `${r.l}  (${ar(r.range)})`, v: r.n, vtext: `${ar(r.n)} – ${pct(r.p, 1)}`, color: LC[r.l], tip: `المستوى ${r.l}: ${ar(r.n)} طالبًا (${pct(r.p, 1)})` })), { rowH: 34, labW: 180, aria: 'عدد الطلبة في كل مستوى' });
+    hbars($('levels'), c.levels.map((r) => ({ label: `${r.l}  (${ar(r.range)})`, v: r.n, vtext: `${ar(r.n)} – ${pct(r.p, 1)}`, color: LC[r.l], tip: `المستوى ${r.l}: ${ar(r.n)} طالبًا (${pct(r.p, 1)})` })), { rowH: PST ? 25 : 34, labW: 180, aria: 'عدد الطلبة في كل مستوى' });
     const mx = Math.max(...c.dist.map((r) => r.c));
-    hbars($('dist'), c.dist.map((r) => ({ label: ar(r.g), v: r.c, vtext: ar(r.c), color: GRADE[Math.min(r.c, 6) - 1], tip: `الدرجة ${ar(r.g)}: ${ar(r.c)} ${r.c === 1 ? 'طالب' : r.c === 2 ? 'طالبان' : 'طلبة'}` })), { rowH: 18, labW: 40, aria: 'عدد الطلبة لكل درجة', ticks: Array.from({ length: mx + 1 }, (_, i) => i), tickFmt: (t) => ar(t) });
+    hbars($('dist'), c.dist.map((r) => ({ label: ar(r.g), v: r.c, vtext: ar(r.c), color: GRADE[Math.min(r.c, 6) - 1], tip: `الدرجة ${ar(r.g)}: ${ar(r.c)} ${r.c === 1 ? 'طالب' : r.c === 2 ? 'طالبان' : 'طلبة'}` })), { rowH: PST ? Math.min(18, Math.floor(430 / c.dist.length)) : 18, labW: 40, aria: 'عدد الطلبة لكل درجة', ticks: Array.from({ length: mx + 1 }, (_, i) => i), tickFmt: (t) => ar(t) });
     drawItems();
     const names = { cog: 'المستوى المعرفي', dif: 'الصعوبة', axis: 'المحور' };
-    const long = CLS === '8-4', gw = $('groups').clientWidth || 500, slim = long && gw < 640;
-    hbars($('groups'), c.groups.map((r) => ({ label: slim ? r.cat : `${names[r.dim]}: ${r.cat}`, v: r.m, vtext: pct(r.m), color: JC[r.j] || '#999', tip: `${r.cat}: ${pct(r.m)} (${r.j}) – ${ar(r.n)} مفردة` })), { rowH: 30, labW: long && !slim ? 270 : 200, max: 1, aria: 'نسبة الإتقان حسب المجموعات', ticks: [0, 0.5, 1], tickFmt: (t) => pct(t) });
+    const long = CLS === '8-4' || (CLS === 'an' && c.groups.some((r) => r.cat.length > 16)), gw = $('groups').clientWidth || 500, slim = long && gw < 640;
+    paneNote('k5', !c.groups.length, 'لم يُدخل المستوى المعرفي ولا الصعوبة ولا المحور في الخطوة ٢.');
+    hbars($('groups'), c.groups.map((r) => ({ label: slim ? r.cat : `${names[r.dim]}: ${r.cat}`, v: r.m, vtext: pct(r.m), color: JC[r.j] || '#999', tip: `${r.cat}: ${pct(r.m)} (${r.j}) – ${ar(r.n)} مفردة` })), { rowH: PST ? 21 : 30, labW: long && !slim ? 270 : 200, max: 1, aria: 'نسبة الإتقان حسب المجموعات', ticks: [0, 0.5, 1], tickFmt: (t) => pct(t) });
   }
   drawDetail();
 }
@@ -357,7 +478,7 @@ function drawCharts() {
 function drawItems() {
   const c = C(); const box = $('items');
   const narrow = (box.clientWidth || 500) < 560;
-  hbars(box, c.items.map((r) => ({ id: r.i, label: narrow ? `م${ar(r.i)}` : `م${ar(r.i)}: ${r.skill}`, v: r.m, vtext: pct(r.m), color: JC[r.j] || '#999', sel: ITEM === r.i, tip: `م${ar(r.i)}: ${r.skill} — ${pct(r.m)} (${r.j})` })),
+  hbars(box, c.items.map((r) => ({ id: r.i, label: narrow ? `م${ar(r.i)}` : `م${ar(r.i)}: ${ar(r.skill)}`, v: r.m, vtext: pct(r.m), color: JC[r.j] || '#999', sel: ITEM === r.i, tip: `م${ar(r.i)}: ${ar(r.skill)} — ${pct(r.m)} (${r.j})` })),
     { rowH: 22, labW: narrow ? 46 : 250, max: 1, aria: 'نسبة الإتقان لكل مفردة', ticks: [0, 0.25, 0.5, 0.75, 1], tickFmt: (t) => pct(t),
       onClick: (d) => { ITEM = ITEM === d.id ? null : d.id; drawItems(); drawDetail(); } });
 }
@@ -366,7 +487,7 @@ function drawDetail() {
   const c = C(), box = $('detail'); box.replaceChildren();
   if (!c.hasData || ITEM === null) { emptyMsg(box, c.hasData ? 'اختر مفردة من الرسم لعرض تفاصيلها.' : ' '); return; }
   const r = c.items.find((x) => x.i === ITEM); if (!r) return;
-  box.append(el('h2', { textContent: `المفردة ${ar(r.i)}: ${r.skill}` }));
+  box.append(el('h2', { textContent: `المفردة ${ar(r.i)}: ${ar(r.skill)}` }));
   const dl = el('dl');
   [['الهدف', r.code], ['المحور', r.axis], ['المستوى المعرفي', r.cog], ['مستوى الصعوبة', r.dif], ['الدرجة', ar(r.mark)], ['نسبة الإتقان', `${pct(r.m)} – ${r.j}`],
    ['معامل الصعوبة', `${fmt(r.pdiff, 2)} – ${r.pnote}`], ['معامل التمييز', `${fmt(r.disc, 2)} – ${r.dnote}`], ['صفحة الامتحان', ar(r.page)]]
@@ -377,6 +498,7 @@ function drawDetail() {
 
 function drawTables() {
   const c = C();
+  paneNote('k6', c.hasData && !c.objectives.length, 'لم تُدخل أهداف المفردات في الخطوة ٢.');
   const ob = $('objectives'); ob.replaceChildren();
   if (!c.hasData) ob.append(el('tr', {}, el('td', { colSpan: 5, className: 'empty', textContent: 'لم تُدخل درجات هذا الصف بعد.' })));
   else c.objectives.slice().sort((a, b) => a.m - b.m).forEach((r) => {
@@ -410,19 +532,20 @@ function drawCompare() {
 let VIEW = 'home';
 function showView(v) {
   VIEW = v;
-  ['home', 'g6', 'g8', 'class', 'cmp'].forEach((k) => { $('v-' + k).hidden = k !== v; });
+  ['home', 'g6', 'g8', 'an', 'class', 'cmp'].forEach((k) => { $('v-' + k).hidden = k !== v; });
   $('headbar').hidden = v === 'home';
   document.querySelectorAll('.view .pane').forEach((p) => { p.hidden = true; });
   document.querySelectorAll('.map button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   document.querySelectorAll('.pick').forEach((p) => { p.hidden = false; });
   if (v === 'g6' || v === 'g8') { const d = DATA[v === 'g6' ? '6-3' : '8-4']; $('sub').textContent = `الفصل الدراسي ${d.semester} – العام الدراسي ${d.year}`; }
+  if (v === 'an') { $('sub').textContent = 'مادة الرياضيات'; anStep(CLS === 'an' && AN.items ? 3 : 1); }
   if (v === 'cmp') { $('sub').textContent = `الفصل الدراسي ${DATA['6-3'].semester} – العام الدراسي ${DATA['6-3'].year} – إعداد: ${DATA['6-3'].teacher}`; drawCompare(); }
   window.scrollTo(0, 0);
 }
 function openClass(cls) {
   CLS = cls; ITEM = null; showView('class');
-  $('v-class').classList.remove('t3', 't4', 't8'); $('v-class').classList.add({ '6-3': 't3', '6-4': 't4', '8-4': 't8' }[cls]);
-  $('v-class').querySelector('.back').textContent = cls === '8-4' ? 'رجوع إلى صفحة الصف الثامن' : 'رجوع إلى صفحة الصف السادس';
+  $('v-class').classList.remove('t3', 't4', 't8', 'ta'); $('v-class').classList.add({ '6-3': 't3', '6-4': 't4', '8-4': 't8', an: 'ta' }[cls]); $('an_tools').hidden = !DATA[cls].hasData; $('an_save2').style.display = cls === 'an' ? '' : 'none'; $('an_steps2').hidden = cls !== 'an'; if (cls === 'an') drawSteps();
+  $('v-class').querySelector('.back').textContent = cls === 'an' ? 'رجوع إلى الدرجات' : cls === '8-4' ? 'رجوع إلى صفحة الصف الثامن' : 'رجوع إلى صفحة الصف السادس';
   $('cls_title').textContent = 'الصف ' + ar(C().label);
   drawHeader(); drawTables();
 }
@@ -433,10 +556,454 @@ function openPane(btn) {
   view.querySelector('.pick').hidden = true;
   if (VIEW === 'class' && ['k2', 'k3', 'k4', 'k5'].includes(key)) drawCharts();
 }
-document.querySelectorAll('.homebtn').forEach((b) => b.addEventListener('click', () => (['cmp', 'g6', 'g8'].includes(b.dataset.open) ? showView(b.dataset.open) : openClass(b.dataset.open))));
-document.querySelectorAll('.back').forEach((b) => b.addEventListener('click', () => showView(VIEW === 'cmp' ? 'g6' : VIEW === 'class' ? (CLS === '8-4' ? 'g8' : 'g6') : 'home')));
+document.querySelectorAll('.homebtn').forEach((b) => b.addEventListener('click', () => (['cmp', 'g6', 'g8', 'an'].includes(b.dataset.open) ? showView(b.dataset.open) : openClass(b.dataset.open))));
+document.querySelectorAll('.back').forEach((b) => b.addEventListener('click', () => showView(VIEW === 'cmp' ? 'g6' : VIEW === 'class' ? (CLS === 'an' ? 'an' : CLS === '8-4' ? 'g8' : 'g6') : 'home')));
 document.querySelectorAll('.map button').forEach((b) => b.addEventListener('click', () => openPane(b)));
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (VIEW === 'class') drawCharts(); }, 150); });
+
+/* ===== محلل النتائج: كل الحساب داخل المتصفح ===== */
+const GN = { 5: 'الخامس', 6: 'السادس', 7: 'السابع', 8: 'الثامن', 9: 'التاسع', 10: 'العاشر' };
+const PRE = { 6: '6-3', 8: '8-4' }, PRE_YEAR = '٢٠٢٦/٢٠٢٧', EPS = 1e-9;
+const COG = ['معرفة', 'تطبيق', 'استدلال'], DIF = ['منخفض', 'متوسط', 'مرتفع'];
+const MAXI = 60, MAXS = 100;
+const lat = (s) => String(s).replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g, '.');
+const clean = (s) => String(s === null || s === undefined ? '' : s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '').replace(/\s+/g, ' ').trim();
+/* رقم صحيح أو عشري، أو null للخانة الفارغة، أو النص نفسه إن لم يكن رقمًا */
+const num = (s) => { const t = clean(s); if (t === '' || t === '—' || t === '-') return null; const x = lat(t); return /^\d+(\.\d+)?$/.test(x) ? +x : t; };
+const show = (v) => (v === null || v === undefined ? '' : typeof v === 'number' ? ar(v) : v);
+const r2 = (v) => Math.round(v * 100) / 100;
+const blankItem = () => ({ mark: null, cog: '', dif: '', axis: '', code: '', skill: '', page: null });
+const newState = () => ({ grade: 6, section: '', sem: 'الأول', year: PRE_YEAR, teacher: '', preset: null, items: null, excFrom: null, excSet: false, tpl: false, students: [] });
+let AN = newState(), DIRTY = false, CUR = 1, SNAP = null;
+const N = () => AN.items.length;
+const blankRow = () => ({ name: '', exam: null, marks: Array(N()).fill(null) });
+const isEmptyRow = (s) => !s.name && s.exam === null && s.marks.every((m) => m === null);
+const total = () => r2(AN.items.reduce((t, x) => t + (typeof x.mark === 'number' ? x.mark : 0), 0));
+const anId = () => `الصف ${GN[AN.grade]}${AN.section ? ' / ' + ar(AN.section) : ''} – الفصل الدراسي ${AN.sem} – العام الدراسي ${AN.year}`;
+const say = (id, kind, text) => { const m = $(id); m.className = 'msg ' + kind; m.textContent = text || ''; };
+const nItems = (n) => (n === 1 ? 'مفردة واحدة' : n === 2 ? 'مفردتان' : `${ar(n)} ${n <= 10 ? 'مفردات' : 'مفردة'}`);
+const nStud = (n) => (n === 1 ? 'طالب واحد' : n === 2 ? 'طالبان' : `${ar(n)} ${n <= 10 ? 'طلبة' : 'طالبًا'}`);
+
+function anStep(n) {
+  [1, 2, 3].forEach((k) => { $('an' + k).hidden = k !== n; });
+  CUR = n;
+  $('an_id').textContent = n > 1 ? anId() + (AN.teacher ? ` – معلم المادة: ${AN.teacher}` : '') : '';
+  if (n === 1) { $('an_grade').value = AN.grade; $('an_section').value = AN.section; $('an_sem').value = AN.sem; $('an_year').value = AN.year; $('an_teacher').value = AN.teacher; say('an1_msg', 'bad', ''); drawReady(); }
+  if (n === 2) drawSetup();
+  if (n === 3) { say('an_paste_msg', 'ok', ''); drawGrid(); }
+  drawSteps();
+  window.scrollTo(0, 0);
+}
+Object.keys(GN).forEach((g) => $('an_grade').append(el('option', { value: g })));
+/* الصف الذي مفردات امتحانه جاهزة: من الصفحة، أو من ملف نموذج فتحه المعلم */
+const isReady = (g, sem, year) => !!PRE[g] && sem === 'الأول' && year === PRE_YEAR;
+const isCur = (g, sem, year) => !!(AN.items && N()) && AN.grade === g && AN.sem === sem && AN.year === year;
+function drawReady() {
+  const sem = $('an_sem').value, year = $('an_year').value, ok = (g) => (isCur(g, sem, year) ? !!(AN.preset || AN.tpl) : isReady(g, sem, year)), on = ok(+$('an_grade').value);
+  [...$('an_grade').options].forEach((o) => { o.textContent = `الصف ${GN[o.value]}${ok(+o.value) ? ' ✓ نموذج جاهز' : ''}`; o.classList.toggle('ready', ok(+o.value)); });
+  $('an_grade').classList.toggle('ready', on);
+  say('an_ready', on ? 'ok' : 'no', on ? '✓ امتحان هذا الصف جاهز: الصق الأسماء والدرجات فقط.' : isCur(+$('an_grade').value, sem, year) ? '' : 'مفردات امتحان هذا الصف غير جاهزة: أدخلها أولًا.');
+}
+
+/* ---- أزرار الخطوات: اللون والعلامة حسب حالة البيانات ---- */
+const STEPS = ['بيانات الشعبة', 'مفردات الامتحان', 'الأسماء والدرجات', 'التحليل'];
+const KIND = { ok: ['✓', 'مكتملة'], bad: ['✕', 'فيها خطأ'], warn: ['!', 'ناقصة'], none: ['', 'لم تبدأ'] };
+const snap = () => JSON.stringify([AN.grade, AN.section, AN.sem, AN.year, AN.teacher, AN.excFrom, AN.items, AN.students.filter((s) => !isEmptyRow(s)).map((s) => [s.name, s.exam, s.marks])]);
+function stepKind(n) {
+  if (n === 1) return !AN.items ? 'none' : AN.section && AN.teacher ? 'ok' : 'warn';
+  if (!AN.items) return 'none';
+  if (n === 2) {
+    if (!N()) return 'warn';
+    if (AN.items.some((x) => (x.mark !== null && !okMark(x.mark)) || typeof x.page === 'string') || typeof AN.excFrom === 'string' || (AN.items.every((x) => okMark(x.mark)) && AN.excFrom > total())) return 'bad';
+    return AN.items.some((x) => x.mark === null) ? 'warn' : 'ok';
+  }
+  if (n === 3) { const c = checks(); return c.e.length ? 'bad' : c.x.length || c.w.length ? 'warn' : c.ok ? 'ok' : 'none'; }
+  return !SNAP ? 'none' : SNAP === snap() ? 'ok' : 'warn';
+}
+function drawSteps() {
+  const cur = VIEW === 'class' ? 4 : CUR;
+  ['an_steps', 'an_steps2'].forEach((id) => {
+    const box = $(id);
+    if (!box.children.length) STEPS.forEach((t, i) => { const b = el('button', { type: 'button' }, `${ar(i + 1)}. ${t}`, el('i')); b.addEventListener('click', () => goStep(i + 1)); box.append(b); });
+    [...box.children].forEach((b, i) => {
+      const k = stepKind(i + 1), old = i === 3 && k === 'warn'; b.dataset.k = k; b.lastChild.textContent = KIND[k][0];
+      b.title = old ? 'تغيّرت البيانات، أعد التحليل' : KIND[k][1]; b.setAttribute('aria-label', `${ar(i + 1)}. ${STEPS[i]}: ${b.title}`);
+      if (i + 1 === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+  });
+}
+function goStep(n) {
+  if (VIEW === 'class') { if (n === 4) return; showView('an'); anStep(n); return; }
+  if (n === CUR) return;
+  if (n < CUR) { anStep(n); return; }
+  if (CUR === 1) { $('an1_next').click(); if (CUR === 1) return; if (n === 2) { if (CUR !== 2) anStep(2); return; } }
+  if (CUR === 2) { if (!checkItems()) return; anStep(3); }
+  if (n === 3) return;
+  runAnalysis();
+}
+
+/* ---- ١. بيانات الشعبة ---- */
+/* تغيير الامتحان يبقي الأسماء ودرجة الامتحان ويمسح درجات المفردات */
+function setItems(items, preset) {
+  const had = AN.students.some((s) => s.marks.some((m) => m !== null));
+  if (!had && AN.items && !AN.preset && AN.items.some((x) => x.mark !== null || x.skill) && !window.confirm('تغيير الامتحان يمسح المفردات التي أدخلتها. هل تتابع؟')) return false;
+  if (had && !window.confirm('تغيير الامتحان يمسح درجات المفردات التي أدخلتها، وتبقى أسماء الطلبة. هل تتابع؟')) return false;
+  AN.items = items; AN.preset = preset; AN.tpl = false; AN.excFrom = preset ? DATA[PRE[preset]].excFrom : null; AN.excSet = false;
+  AN.students.forEach((s) => { s.marks = Array(items.length).fill(null); }); SNAP = null; delete DATA.an;
+  return true;
+}
+$('an1_next').addEventListener('click', () => {
+  const sec = clean($('an_section').value), t = clean($('an_teacher').value);
+  if (!sec || !t) { say('an1_msg', 'bad', 'اكتب الشعبة واسم معلم المادة.'); return; }
+  say('an1_msg', 'bad', '');
+  const g = +$('an_grade').value, sem = $('an_sem').value, year = $('an_year').value;
+  const keep = isCur(g, sem, year), d = isReady(g, sem, year) ? DATA[PRE[g]] : null;
+  if (!keep && !setItems(d ? d.items.map((x) => ({ mark: x.mark, cog: x.cog, dif: x.dif, axis: x.axis, code: x.code, skill: x.skill, page: x.page })) : [], d ? g : null)) return;
+  Object.assign(AN, { grade: g, section: sec, sem, year, teacher: t }); DIRTY = true;
+  anStep((AN.preset || AN.tpl) && N() && AN.items.every((x) => okMark(x.mark)) ? 3 : 2);
+});
+['an_grade', 'an_sem', 'an_year'].forEach((id) => $(id).addEventListener('change', drawReady));
+
+/* ---- ٢. المفردات ---- */
+const COLS = [['mark', 'الدرجة', 'mk'], ['cog', 'المستوى المعرفي', 'opt'], ['dif', 'الصعوبة', 'opt'], ['axis', 'المحور', 'tx'], ['code', 'الهدف (المخرج)', 'tx'], ['skill', 'الدرس / المهارة', 'lg'], ['page', 'صفحة الامتحان', 'mk']];
+function drawSetup() {
+  const ro = !!AN.preset, tb = $('an_items'); tb.replaceChildren();
+  $('an_model').hidden = ro; $('an_model').style.display = ro ? 'none' : '';
+  $('an2_set').hidden = ro; $('an2_set').style.display = ro ? 'none' : '';
+  $('an2_hint').textContent = ro ? `مفردات هذا الامتحان جاهزة ومقفلة: ${nItems(N())}، والمجموع ${ar(total())} درجة. راجعها ثم اضغط «التالي».`
+    : 'اكتب عدد المفردات، ثم املأ الجدول. يمكنك نسخ أعمدة من Excel ولصقها في الخانة الأولى التي تبدأ منها.';
+  if (!ro) { $('an_n').value = N() ? ar(N()) : ''; syncExc(); }
+  say('an2_msg', 'bad', '');
+  if (!N()) return;
+  tb.append(el('thead', {}, el('tr', {}, el('th', { className: 'no', textContent: 'م' }), ...COLS.map(([, h, c]) => el('th', { className: c, textContent: h })))));
+  const bd = el('tbody'); tb.append(bd);
+  AN.items.forEach((x, i) => {
+    const tr = el('tr', {}, el('td', { className: 'no', textContent: ar(i + 1) }));
+    COLS.forEach(([k, h, c], j) => {
+      if (ro) { tr.append(el('td', { className: 'ro ' + (c === 'lg' || c === 'tx' ? 'tx' : ''), textContent: ar(show(x[k])) })); return; }
+      let inp;
+      if (k === 'cog' || k === 'dif') { inp = el('select', {}, el('option', { value: '', textContent: '—' }), ...(k === 'cog' ? COG : DIF).map((o) => el('option', { textContent: o }))); inp.value = x[k]; }
+      else { inp = el('input', { value: show(x[k]), autocomplete: 'off' }); if (k === 'axis') inp.setAttribute('list', 'an_axes'); if (c === 'mk') inp.inputMode = 'decimal'; }
+      inp.setAttribute('aria-label', `${h}، المفردة ${ar(i + 1)}`); inp.dataset.r = i; inp.dataset.c = j;
+      const td = el('td', { className: c }, inp);
+      inp.addEventListener('change', () => { putItem(i, j, inp.value); inp.value = show(AN.items[i][k]); markItem(td, i, j); DIRTY = true; syncExc(); axes(); });
+      inp.addEventListener('input', () => { if (c === 'mk') { putItem(i, j, inp.value); markItem(td, i, j); syncExc(); } });
+      inp.addEventListener('paste', (ev) => pasteItems(ev, i, j));
+      tr.append(td); markItem(td, i, j);
+    });
+    bd.append(tr);
+  });
+  if (!ro) axes();
+}
+const axes = () => $('an_axes').replaceChildren(...[...new Set(AN.items.map((x) => x.axis).filter(Boolean))].map((a) => el('option', { value: a })));
+const okMark = (v) => typeof v === 'number' && v > 0;
+function markItem(td, i, j) { const k = COLS[j][0], v = AN.items[i][k]; td.classList.toggle('err', (k === 'mark' && v !== null && !okMark(v)) || (k === 'page' && typeof v === 'string')); td.classList.toggle('miss', k === 'mark' && v === null); }
+/* تعيد false إذا كانت القيمة غير مقبولة في القوائم */
+function putItem(i, j, raw) {
+  const k = COLS[j][0], x = AN.items[i];
+  if (k === 'mark' || k === 'page') {
+    const v = num(raw);
+    x[k] = v; return true;
+  }
+  const v = clean(raw);
+  if (k === 'cog' || k === 'dif') { const L = k === 'cog' ? COG : DIF, hit = L.find((o) => v === o || v === 'ال' + o || (o === 'معرفة' && v === 'معرفه')); x[k] = hit || ''; return !v || !!hit; }
+  x[k] = k === 'code' ? ar(v).replace(/٫/g, '.') : v; return true;
+}
+function syncExc() { if (!AN.excSet) AN.excFrom = total() ? r2(total() * 0.75) : null; $('an_exc').value = show(AN.excFrom); $('an_tot').textContent = total() ? `${ar(total())} ${total() >= 3 && total() <= 10 ? 'درجات' : 'درجة'}` : '—'; drawSteps(); }
+$('an_exc').addEventListener('change', () => { AN.excFrom = num($('an_exc').value); AN.excSet = AN.excFrom !== null; DIRTY = true; syncExc(); });
+$('an_n').addEventListener('change', () => {
+  const n = num($('an_n').value);
+  if (typeof n !== 'number' || n % 1 || n < 1 || n > MAXI) { say('an2_msg', 'bad', `اكتب عدد المفردات من ١ إلى ${ar(MAXI)}.`); return; }
+  const cut = AN.items.slice(n).some((x) => x.mark !== null || x.skill || x.axis) || AN.students.some((s) => s.marks.slice(n).some((m) => m !== null));
+  if (cut && !window.confirm('تقليل العدد يحذف آخر المفردات ودرجاتها. هل تتابع؟')) { $('an_n').value = ar(N()); return; }
+  while (AN.items.length < n) AN.items.push(blankItem());
+  AN.items.length = n; AN.students.forEach((s) => { while (s.marks.length < n) s.marks.push(null); s.marks.length = n; });
+  DIRTY = true; drawSetup();
+});
+/* نص منسوخ من Excel إلى صفوف وأعمدة، مع مراعاة الخلايا متعددة الأسطر */
+function cells(text) {
+  const out = [[]]; let cur = '', q = false; const t = String(text).replace(/\r\n?/g, '\n');
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"' && cur === '') q = true;
+    else if (ch === '\t') { out[out.length - 1].push(cur); cur = ''; }
+    else if (ch === '\n') { out[out.length - 1].push(cur); cur = ''; out.push([]); }
+    else cur += ch;
+  }
+  out[out.length - 1].push(cur);
+  return out.map((r) => r.map(clean)).filter((r) => r.some((c) => c !== ''));
+}
+function pasteItems(ev, r0, c0) {
+  const text = ev.clipboardData.getData('text'); if (!/[\t\n]/.test(text.replace(/\s+$/, ''))) return;
+  ev.preventDefault();
+  const g = cells(text), w = Math.max(...g.map((r) => r.length));
+  if (r0 + g.length > N() || c0 + w > COLS.length) { say('an2_msg', 'bad', `لم يُلصق شيء: ما نسخته ${ar(g.length)} سطرًا و${ar(w)} أعمدة، وهو أكبر من المكان المتاح من هذه الخانة. راجع عدد المفردات وترتيب الأعمدة.`); return; }
+  const bad = [];
+  g.forEach((row, i) => row.forEach((v, j) => { if (!putItem(r0 + i, c0 + j, v)) bad.push(`المفردة ${ar(r0 + i + 1)}: «${v}»`); }));
+  DIRTY = true; drawSetup();
+  if (bad.length) say('an2_msg', 'warn', `هذه القيم غير معروفة في عمودي المستوى المعرفي والصعوبة، فتُركت فارغة:\n${bad.slice(0, 6).join('، ')}`);
+  else say('an2_msg', 'ok', `تم لصق ${ar(g.length)} سطرًا. المجموع الآن ${ar(total())} درجة.`);
+}
+/* الأسهم وEnter: الجدول من اليمين إلى اليسار، فاليسار يعني العمود التالي */
+function moveKey(ev, tb) {
+  const t = ev.target; if (t.dataset.r === undefined || ev.isComposing || ev.ctrlKey || ev.altKey || ev.metaKey || ev.shiftKey) return;
+  const d = ev.key === 'Enter' || ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0, h = ev.key === 'ArrowLeft' ? 1 : ev.key === 'ArrowRight' ? -1 : 0;
+  if ((!d && !h) || (t.tagName === 'SELECT' && d && ev.key !== 'Enter')) return;
+  const text = t.tagName === 'INPUT' && t.inputMode !== 'decimal';
+  /* في الخانات النصية يتحرك السهم داخل النص أولًا، ثم ينتقل عند طرفه */
+  if (h && text && !(t.selectionStart === t.selectionEnd && t.selectionStart === (h > 0 ? t.value.length : 0))) return;
+  ev.preventDefault();
+  const n = tb.querySelector(`[data-r="${+t.dataset.r + d}"][data-c="${+t.dataset.c + h}"]`); if (!n) return;
+  n.focus(); if (!n.select) return;
+  if (n.inputMode === 'decimal') n.select(); else { const p = h > 0 ? 0 : n.value.length; n.setSelectionRange(p, p); }
+}
+['an_items', 'an_grid'].forEach((id) => {
+  const tb = $(id); tb.addEventListener('keydown', (ev) => moveKey(ev, tb));
+  const mark = (ev) => { const td = ev.type === 'focusin' && ev.target.closest('td'); tb.querySelectorAll('thead th').forEach((th, i) => th.classList.toggle('cur', !!td && i === td.cellIndex)); };
+  tb.addEventListener('focusin', mark); tb.addEventListener('focusout', mark);
+});
+function checkItems() {
+  if (!N()) { say('an2_msg', 'bad', 'اكتب عدد المفردات أولًا.'); return false; }
+  const bad = AN.items.map((x, i) => (okMark(x.mark) ? 0 : i + 1)).filter(Boolean);
+  if (bad.length) { say('an2_msg', 'bad', `أكمل درجة هذه المفردات برقم أكبر من صفر: ${bad.map(ar).join('، ')}`); return false; }
+  if (AN.items.some((x) => typeof x.page === 'string')) { say('an2_msg', 'bad', 'صفحة الامتحان يجب أن تكون رقمًا أو تُترك فارغة.'); return false; }
+  if (typeof AN.excFrom !== 'number' || AN.excFrom > total()) { say('an2_msg', 'bad', `درجة المجيدين يجب أن تكون رقمًا لا يزيد على ${ar(total())}.`); return false; }
+  const miss = COLS.slice(1, 6).map(([k, h]) => [h, AN.items.filter((x) => !x[k]).length]).filter((m) => m[1]);
+  if (miss.length && !window.confirm(`توجد خانات فارغة:\n${miss.map(([h, n]) => `${h}: ${nItems(n)}`).join('\n')}\nلن تظهر هذه المفردات في تحليل العمود الناقص. هل تتابع؟`)) return false;
+  return true;
+}
+$('an2_next').addEventListener('click', () => { if (checkItems()) anStep(3); });
+$('an2_back').addEventListener('click', () => anStep(1));
+
+/* ---- ٣. الأسماء والدرجات ---- */
+const same = (a, b) => Math.abs(a - b) < 0.01;
+const nameKey = (s) => clean(s).replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+function rowState(s) {
+  if (isEmptyRow(s)) return { k: 'none', t: '' };
+  const e = s.marks.map((m, i) => (m === null ? '' : typeof m !== 'number' ? `م${ar(i + 1)}: «${m}» ليست رقمًا` : m > AN.items[i].mark + EPS ? `م${ar(i + 1)}: ${ar(m)} أكبر من ${ar(AN.items[i].mark)}` : '')).filter(Boolean);
+  if (e.length) return { k: 'e', t: e[0] + (e.length > 1 ? ` (+${ar(e.length - 1)})` : '') };
+  if (typeof s.exam === 'string') return { k: 'e', t: 'درجة الامتحان ليست رقمًا' };
+  if (typeof s.exam === 'number' && s.exam > total() + EPS) return { k: 'e', t: `درجة الامتحان أكبر من ${ar(total())}` };
+  if (!s.name) return { k: 'e', t: 'اكتب اسم الطالب' };
+  const got = s.marks.filter((m) => m !== null).length;
+  if (!got) return { k: 'x', t: 'لم تُدخل الدرجات' };
+  if (got < N()) return { k: 'x', t: `ناقص ${nItems(N() - got)}` };
+  const sum = r2(s.marks.reduce((a, b) => a + b, 0));
+  if (s.exam === null) return { k: 'x', t: 'درجة الامتحان ناقصة' };
+  if (!same(sum, s.exam)) return { k: 'e', x: 1, t: `المجموع ${ar(sum)} لا يطابق ${ar(s.exam)}` };
+  if (AN.students.some((o) => o !== s && o.name && nameKey(o.name) === nameKey(s.name))) return { k: 'w', t: 'اسم مكرر' };
+  return { k: 'k', t: 'مكتمل ومطابق' };
+}
+const rowSum = (s) => { const v = s.marks.filter((m) => typeof m === 'number'); return v.length ? ar(r2(v.reduce((a, b) => a + b, 0))) : ''; };
+function paintRow(tr, s) {
+  const st = rowState(s), any = s.marks.some((m) => m !== null);
+  tr.querySelectorAll('td.mk[data-i]').forEach((td) => { const i = +td.dataset.i, m = s.marks[i]; td.classList.toggle('err', m !== null && (typeof m !== 'number' || m > AN.items[i].mark + EPS)); td.classList.toggle('miss', m === null && any); });
+  const ex = tr.querySelector('td.ex'); ex.classList.toggle('err', typeof s.exam === 'string' || s.exam > total() + EPS || !!st.x); ex.classList.toggle('miss', s.exam === null && (any || !!s.name));
+  tr.querySelector('.sum').textContent = rowSum(s);
+  const c = tr.querySelector('.st'); c.textContent = st.t; c.className = 'st ' + ({ e: 'e', x: 'w', w: 'w', k: 'k' }[st.k] || '');
+}
+const paintAll = () => { document.querySelectorAll('#an_grid tbody tr').forEach((tr, i) => paintRow(tr, AN.students[i])); summary(); };
+function drawGrid() {
+  const n = N(), tb = $('an_grid'); tb.replaceChildren();
+  while (AN.students.length < 5) AN.students.push(blankRow());
+  if (!isEmptyRow(AN.students[AN.students.length - 1]) && AN.students.length < MAXS) AN.students.push(blankRow());
+  $('an3_hint').textContent = `انسخ من Excel ثم الصق في المربع. ترتيب الأعمدة: الاسم، ثم درجة الامتحان، ثم درجات المفردات (${ar(n)}). ويمكنك اللصق على مرتين: الاسم ودرجة الامتحان أولًا، ثم درجات المفردات بترتيب الأسماء نفسه.`;
+  tb.append(el('thead', {}, el('tr', {}, el('th', { className: 'nm', textContent: 'اسم الطالب' }), el('th', { className: 'no', textContent: 'م' }), el('th', {}, 'درجة الامتحان', el('small', { textContent: `من ${ar(total())}` })), ...AN.items.map((x, i) => el('th', { className: 'mk', title: ar(x.skill) }, ar(i + 1), el('small', { textContent: `من ${ar(x.mark)}` }))), el('th', { textContent: 'المجموع' }), el('th', { className: 'st', textContent: 'الحالة' }))));
+  const bd = el('tbody'); tb.append(bd);
+  AN.students.forEach((s, r) => {
+    const mk = (c, val, label) => { const i = el('input', { value: show(val), autocomplete: 'off' }); i.dataset.r = r; i.dataset.c = c; i.setAttribute('aria-label', `${label}، السطر ${ar(r + 1)}`); if (c > 0) i.inputMode = 'decimal'; return i; };
+    const tr = el('tr', {}, el('td', { className: 'nm' }, mk(0, s.name, 'اسم الطالب')), el('td', { className: 'no', textContent: ar(r + 1) }), el('td', { className: 'mk ex' }, mk(1, s.exam, 'درجة الامتحان')));
+    AN.items.forEach((x, i) => { const td = el('td', { className: 'mk' }, mk(i + 2, s.marks[i], `المفردة ${ar(i + 1)}`)); td.dataset.i = i; tr.append(td); });
+    tr.append(el('td', { className: 'sum mk' }), el('td', { className: 'st' })); bd.append(tr); paintRow(tr, s);
+  });
+  summary();
+}
+$('an_grid').addEventListener('change', (ev) => {
+  const t = ev.target, r = +t.dataset.r, c = +t.dataset.c, s = AN.students[r];
+  if (c === 0) { s.name = clean(t.value); t.value = s.name; } else { const v = num(t.value); if (c === 1) s.exam = v; else s.marks[c - 2] = v; t.value = show(v); }
+  DIRTY = true; if (c === 0) paintAll(); else { paintRow(t.closest('tr'), s); summary(); }
+});
+$('an_grid').addEventListener('input', (ev) => { const t = ev.target, c = +t.dataset.c, s = AN.students[+t.dataset.r]; if (!c) return; if (c === 1) s.exam = num(t.value); else s.marks[c - 2] = num(t.value); DIRTY = true; paintRow(t.closest('tr'), s); summary(); });
+/* لصق مباشر داخل الجدول ابتداءً من الخانة المحددة */
+$('an_grid').addEventListener('paste', (ev) => {
+  const text = ev.clipboardData.getData('text'); if (!/[\t\n]/.test(text.replace(/\s+$/, ''))) return;
+  ev.preventDefault();
+  const r0 = +ev.target.dataset.r, c0 = +ev.target.dataset.c, g = cells(text), w = Math.max(...g.map((r) => r.length));
+  if (c0 + w > N() + 2) { say('an3_msg', 'bad', `لم يُلصق شيء: ما نسخته ${ar(w)} عمودًا، والمتاح من هذه الخانة ${ar(N() + 2 - c0)}.`); return; }
+  if (r0 + g.length > MAXS) { say('an3_msg', 'bad', `لم يُلصق شيء: الحد الأعلى ${ar(MAXS)} طالب.`); return; }
+  while (AN.students.length < r0 + g.length) AN.students.push(blankRow());
+  g.forEach((row, i) => row.forEach((v, j) => { const s = AN.students[r0 + i], c = c0 + j; if (c === 0) s.name = clean(v); else if (c === 1) s.exam = num(v); else s.marks[c - 2] = num(v); }));
+  DIRTY = true; drawGrid();
+});
+$('an_more').addEventListener('click', () => { for (let i = 0; i < 5 && AN.students.length < MAXS; i++) AN.students.push(blankRow()); const y = window.scrollY; drawGrid(); window.scrollTo(0, y); });
+
+/* يفهم ترتيب الأعمدة الملصقة، أو يعيد سبب الرفض */
+function readBlock(text) {
+  const n = N(); let g = cells(text); if (!g.length) return { err: 'لا يوجد شيء للصق.' };
+  const w = Math.max(...g.map((r) => r.length)); g.forEach((r) => { while (r.length < w) r.push(''); });
+  const isN = (v) => typeof num(v) === 'number', isT = (v) => v !== '' && typeof num(v) === 'string' && /[ء-يA-Za-z]/.test(v);
+  /* سطر العناوين: لا يحتوي على درجات بينما الأسطر بعده تحتوي */
+  const heads = /^(م|الاسم|اسم الطالب|الدرجة الكاملة.*|درجة الامتحان|المجموع)$/;
+  while (g.length > 1 && (g[0].some((v) => heads.test(v)) || g[0].every((v, j) => v === '' || (j > 0 && /^م?\s*[0-9٠-٩]+$/.test(v) && +lat(v.replace(/^م\s*/, '')) === j + 1)))) g.shift();
+  const share = (j) => g.filter((r) => isT(r[j])).length / g.length;
+  let t = -1; for (let j = 0; j < Math.min(3, w); j++) if (share(j) >= 0.6) { t = j; break; }
+  const count = `ما نسخته ${ar(w)} ${w > 10 ? 'عمودًا' : 'أعمدة'}، وعدد مفردات هذا الامتحان ${ar(n)}.`;
+  if (t < 0) {
+    if (w === 1 && n > 1 && g.every((r) => r[0] === '' || isN(r[0]))) return { kind: 'exam', rows: g.map((r) => ({ exam: num(r[0]) })) };
+    if (w !== n) return { err: `${count}\nلم يظهر عمود للأسماء. الصق درجات المفردات كلها، أو الاسم معها.` };
+    return { kind: 'marks', rows: g.map((r) => ({ marks: r.map(num) })) };
+  }
+  if (t > 0 && !g.every((r) => r[0] === '' || isN(r[0]))) return { err: `${count}\nاجعل عمود الاسم أول الأعمدة.` };
+  const rest = w - t - 1, nm = (r) => clean(r[t]);
+  if (rest === 0) return { kind: 'names', rows: g.map((r) => ({ name: nm(r) })) };
+  if (rest === n) return { kind: 'all', rows: g.map((r) => ({ name: nm(r), exam: null, marks: r.slice(t + 1).map(num) })) };
+  if (rest === n + 1) return { kind: 'all', rows: g.map((r) => ({ name: nm(r), exam: num(r[t + 1]), marks: r.slice(t + 2).map(num) })) };
+  if (rest === 1) return { kind: 'names', rows: g.map((r) => ({ name: nm(r), exam: num(r[t + 1]) })) };
+  /* ورقة «الإدخال» في ملف Excel: الاسم، الدرجة، المجموع، الفرق، الحالة، المطابقة، ثم المفردات */
+  if (rest >= n + 5 && g.some((r) => /^(مكتمل|مطابق|غير مطابق|ناقص.*|لم تُدخل الدرجات)$/.test(r[t + 4]) || /^(مطابق|غير مطابق)$/.test(r[t + 5])) && g.every((r) => r.slice(t + 6 + n).every((v) => v === '' || /٪|%|^(أ|ب|ج|د|هـ)$/.test(v) || isN(v))))
+    return { kind: 'all', rows: g.map((r) => ({ name: nm(r), exam: num(r[t + 1]), marks: r.slice(t + 6, t + 6 + n).map(num) })) };
+  return { err: `${count}\nبعد الاسم وجدت ${ar(rest)} عمودًا، والمطلوب ${ar(n + 1)}: درجة الامتحان ثم درجات المفردات. تأكد أنك نسخت أعمدة المفردات كلها، وأنك اخترت الامتحان الصحيح.` };
+}
+function applyPaste(text) {
+  const b = readBlock(text);
+  if (b.err) { say('an_paste_msg', 'bad', 'لم يُلصق شيء. ' + b.err); return false; }
+  if (b.rows.length > MAXS) { say('an_paste_msg', 'bad', `لم يُلصق شيء: الحد الأعلى ${ar(MAXS)} طالب.`); return false; }
+  const named = AN.students.filter((s) => s.name), n = N();
+  if (b.kind === 'marks' || b.kind === 'exam') {
+    if (named.length !== b.rows.length) { say('an_paste_msg', 'bad', named.length ? `لم يُلصق شيء. نسخت درجات ${nStud(b.rows.length)}، وفي القائمة ${nStud(named.length)}. يجب أن يتساوى العددان.` : 'لم يُلصق شيء. القائمة بلا أسماء، فالصق الأسماء أولًا.'); return false; }
+  }
+  /* لا تُقبل درجة أكبر من درجة المفردة */
+  if (b.kind === 'marks' || b.kind === 'all') {
+    const over = []; b.rows.forEach((r, i) => r.marks.forEach((m, j) => { if (typeof m === 'number' && m > AN.items[j].mark + EPS) over.push(`السطر ${ar(i + 1)}، المفردة ${ar(j + 1)}: ${ar(m)} من ${ar(AN.items[j].mark)}`); }));
+    if (over.length) { say('an_paste_msg', 'bad', `لم يُلصق شيء: توجد ${over.length === 1 ? 'درجة أكبر' : ar(over.length) + ' درجات أكبر'} من درجة المفردة.\n${over.slice(0, 5).join('\n')}${over.length > 5 ? '\n...' : ''}\nصحّحها في Excel، أو تأكد أنك اخترت الامتحان الصحيح.`); return false; }
+  }
+  const part = b.kind === 'marks' || b.kind === 'exam', busy = part ? named.some((s) => (b.kind === 'exam' ? s.exam !== null : s.marks.some((m) => m !== null))) : AN.students.some((s) => !isEmptyRow(s));
+  if (busy && !window.confirm(part ? 'سيحل ما لصقته محل الدرجات الموجودة. هل تتابع؟' : 'سيحل ما لصقته محل القائمة الموجودة. هل تتابع؟')) return false;
+  if (part) named.forEach((s, i) => Object.assign(s, b.rows[i]));
+  else AN.students = b.rows.map((r) => ({ name: r.name, exam: r.exam === undefined ? null : r.exam, marks: r.marks || Array(n).fill(null) }));
+  DIRTY = true; drawGrid();
+  say('an_paste_msg', 'ok', `تم لصق ${{ names: 'أسماء', exam: 'درجة الامتحان لـ' }[b.kind] || 'درجات'} ${nStud(b.rows.length)}.${b.kind === 'names' ? ' انسخ الآن درجات المفردات والصقها هنا.' : ''}${AN.students.some((s) => s.name && s.exam === null) ? ' درجة الامتحان ناقصة: انسخ عمودها وحده والصقه هنا.' : ''}`);
+  return true;
+}
+$('an_paste').addEventListener('paste', (ev) => { ev.preventDefault(); applyPaste(ev.clipboardData.getData('text')); $('an_paste').value = ''; });
+/* في الهاتف قد يصل النص دون حدث لصق */
+$('an_paste').addEventListener('change', () => { const t = $('an_paste').value; if (clean(t)) { applyPaste(t); $('an_paste').value = ''; } });
+
+function checks() {
+  const L = { e: [], x: [], w: [], ok: 0 };
+  AN.students.forEach((s, i) => { const r = rowState(s); if (r.k === 'none') return; if (r.k === 'k') { L.ok++; return; } if (r.k === 'w') L.ok++; L[r.k].push(`${s.name || 'السطر ' + ar(i + 1)}: ${r.t}`); });
+  return L;
+}
+function summary() {
+  drawSteps(); const c = checks(), out = [], part = (h, a) => { if (a.length) out.push(`${h} (${ar(a.length)}):\n${a.slice(0, 8).join('\n')}${a.length > 8 ? '\n...' : ''}`); };
+  part('أخطاء يجب تصحيحها', c.e); part('لن يدخلوا في التحليل', c.x); part('راجعها', c.w);
+  if (!out.length) { say('an3_msg', 'ok', c.ok ? `${nStud(c.ok)}، ولا توجد أخطاء.` : ''); return; }
+  say('an3_msg', c.e.length ? 'bad' : 'warn', out.join('\n'));
+}
+
+/* ---- الحساب: القواعد نفسها في ملف Excel ---- */
+const judge = (m) => (m >= 0.8 - EPS ? 'متقنة' : m >= 0.65 - EPS ? 'جيدة' : m >= 0.5 - EPS ? 'تحتاج تعزيزًا' : 'ضعيفة');
+function analyse(an) {
+  const items = an.items, n = items.length, T = r2(items.reduce((t, x) => t + x.mark, 0));
+  const S = an.students.filter((s) => s.name && typeof s.exam === 'number' && same(s.marks.reduce((a, b) => a + b, 0), s.exam) && s.marks.every((m, i) => typeof m === 'number' && m <= items[i].mark + EPS)).map((s, k) => ({ k, m: s.marks, t: s.marks.reduce((a, b) => a + b, 0) }));
+  const K = S.length, sum = (f) => S.reduce((a, s) => a + f(s), 0), mean = sum((s) => s.t) / K;
+  const LV = [['أ', 0.9], ['ب', 0.8], ['ج', 0.65], ['د', 0.5], ['هـ', -1]], lev = (t) => LV.find((l) => t / T >= l[1] - EPS)[0];
+  const cut = LV.map((l) => r2(l[1] * T));
+  const rng = (i) => (i === 0 ? `من ${cut[0]} فأكثر` : i === 4 ? `أقل من ${cut[3]}` : `من ${cut[i]} إلى أقل من ${cut[i - 1]}`);
+  const levels = LV.map((l, i) => { const c = S.filter((s) => lev(s.t) === l[0]).length; return { l: l[0], range: rng(i), n: c, p: c / K }; });
+  const srt = S.map((s) => s.t).sort((a, b) => a - b), med = K % 2 ? srt[(K - 1) / 2] : (srt[K / 2 - 1] + srt[K / 2]) / 2;
+  const varT = sum((s) => (s.t - mean) ** 2) / K;
+  const col = items.map((x, i) => { const a = sum((s) => s.m[i]); return { a, v: sum((s) => s.m[i] ** 2) / K - (a / K) ** 2 }; });
+  const alpha = n < 2 || K < 2 || varT < EPS ? null : (n / (n - 1)) * (1 - col.reduce((a, c) => a + c.v, 0) / varT);
+  const G = K < 4 ? 0 : Math.max(1, Math.round(0.27 * K + EPS)), rank = S.slice().sort((a, b) => b.t - a.t || a.k - b.k), U = rank.slice(0, G), D = rank.slice(K - G);
+  const its = items.map((x, i) => {
+    const m = col[i].a / (K * x.mark), d = G ? (U.reduce((a, s) => a + s.m[i], 0) - D.reduce((a, s) => a + s.m[i], 0)) / (G * x.mark) : null;
+    return { i: i + 1, skill: x.skill, code: x.code || '—', cog: x.cog || '—', dif: x.dif || '—', axis: x.axis || '—', mark: x.mark, m, j: judge(m), pdiff: m,
+      pnote: m < 0.35 ? 'صعب جدًا' : m < 0.6 ? 'معتدل الصعوبة' : m < 0.85 ? 'معتدل السهولة' : 'سهل جدًا',
+      disc: d, dnote: d === null ? 'العدد لا يكفي' : d < 0 ? 'تحذف' : d < 0.2 ? 'تحذف أو تعدل' : d < 0.4 ? 'تحسّن' : 'جيدة',
+      page: x.page === null ? '—' : x.page, low: S.filter((s) => s.m[i] / x.mark < 0.5 - EPS).length };
+  });
+  const grp = (idx) => { const M = idx.reduce((a, i) => a + items[i].mark, 0); return { M: r2(M), m: idx.reduce((a, i) => a + col[i].a, 0) / (K * M) }; };
+  const by = (k, v) => items.map((x, i) => (x[k] === v ? i : -1)).filter((i) => i >= 0), uniq = (k) => [...new Set(items.map((x) => x[k]).filter(Boolean))];
+  const groups = [['cog', COG], ['dif', DIF], ['axis', an.preset ? DATA[PRE[an.preset]].groups.filter((g) => g.dim === 'axis').map((g) => g.cat) : uniq('axis')]]
+    .flatMap(([dim, cats]) => cats.map((cat) => ({ dim, cat, idx: by(dim, cat) })).filter((g) => g.idx.length).map((g) => { const r = grp(g.idx); return { dim, cat: g.cat, n: g.idx.length, m: r.m, j: judge(r.m) }; }));
+  const objectives = uniq('code').map((code) => { const idx = by('code', code), r = grp(idx); return { code, items: idx.map((i) => ar(i + 1)).join('، '), mark: r.M, m: r.m, j: judge(r.m) }; });
+  const weak = its.filter((x) => x.m < 0.5 - EPS), E = S.filter((s) => s.t >= an.excFrom - EPS && s.t <= T + EPS), dist = {};
+  S.forEach((s) => { const g = r2(s.t); dist[g] = (dist[g] || 0) + 1; });
+  return { label: `${GN[an.grade]} / ${an.section}`, semester: an.sem, year: an.year, teacher: an.teacher, total: T, excFrom: an.excFrom, excTo: T, hasData: true,
+    stats: { included: K, total: T, mean, median: med, max: srt[K - 1], min: srt[0], pass_rate: 1 - levels[4].p, alpha, weak_items: weak.length },
+    levels, dist: Object.keys(dist).map(Number).sort((a, b) => b - a).map((g) => ({ g, c: dist[g] })), items: its, groups, objectives,
+    remediation: weak.map((x) => ({ i: x.i, skill: x.skill, m: x.m, low: x.low })), excellent: LV.map((l) => ({ level: l[0], n: E.filter((s) => lev(s.t) === l[0]).length })).filter((x) => x.n) };
+}
+function runAnalysis() {
+  if (SNAP && DATA.an && SNAP === snap()) { openClass('an'); return; }
+  const c = checks(); summary();
+  if (c.e.length) { $('an3_msg').scrollIntoView({ block: 'center' }); return; }
+  if (!c.ok) { say('an3_msg', 'bad', 'أدخل طالبًا واحدًا على الأقل مع درجة الامتحان ودرجات المفردات كلها.'); return; }
+  if ((c.x.length || c.w.length) && !window.confirm([c.x.length ? `لن يدخل في التحليل ${nStud(c.x.length)} لأن الدرجات ناقصة.` : '', c.w.length ? `يوجد اسم مكرر (${nStud(c.w.length)}).` : '', 'هل تتابع؟'].filter(Boolean).join('\n'))) return;
+  DATA.an = analyse(AN); SNAP = snap(); openClass('an');
+}
+$('an_run').addEventListener('click', runAnalysis);
+$('an3_back').addEventListener('click', () => anStep(2));
+
+/* ---- حفظ وفتح ومسح ---- */
+function download(obj, name) {
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })), download: name + '.json' });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+/* نموذج الامتحان: المفردات وحدها، بلا شعبة ولا معلم ولا أسماء ولا درجات طلبة */
+$('an_model').addEventListener('click', () => {
+  if (!checkItems()) return;
+  download({ app: 'mbarki-exam-analyser', v: 1, type: 'model', grade: AN.grade, sem: AN.sem, year: AN.year, items: AN.items, excFrom: AN.excFrom, excSet: AN.excSet, students: [] }, `نموذج_امتحان_${GN[AN.grade]}_الفصل_${AN.sem}_${AN.year.replace('/', '-')}`);
+  say('an2_msg', 'ok', 'حُفظ نموذج الامتحان: المفردات فقط، بلا أسماء الطلبة ولا درجاتهم.');
+});
+function saveFile() {
+  const st = AN.students.filter((s) => !isEmptyRow(s)).map(({ name, exam, marks }) => ({ name, exam, marks }));
+  download({ app: 'mbarki-exam-analyser', v: 1, ...AN, students: st }, `عمل_محلل_النتائج_${GN[AN.grade]}_${clean(AN.section).replace(/[^\p{L}\p{N}]+/gu, '-')}`); DIRTY = false;
+}
+function loadFile(text) {
+  const f = JSON.parse(text), str = (v) => (typeof v === 'string' ? clean(v) : ''), nn = (v) => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : typeof v === 'string' && v ? clean(v) : null);
+  if (f.app !== 'mbarki-exam-analyser' || !GN[f.grade] || !Array.isArray(f.items) || !Array.isArray(f.students) || f.items.length > MAXI || f.students.length > MAXS) throw 0;
+  const items = f.items.map((x) => ({ mark: nn(x.mark), cog: COG.includes(x.cog) ? x.cog : '', dif: DIF.includes(x.dif) ? x.dif : '', axis: str(x.axis), code: str(x.code), skill: str(x.skill), page: nn(x.page) }));
+  SNAP = null; delete DATA.an;
+  AN = { grade: +f.grade, section: str(f.section), sem: f.sem === 'الثاني' ? 'الثاني' : 'الأول', year: str(f.year) || PRE_YEAR, teacher: str(f.teacher), preset: PRE[f.preset] ? +f.preset : null, items, excFrom: nn(f.excFrom), excSet: !!f.excSet, tpl: f.type === 'model' || !!f.tpl,
+    students: f.students.map((s) => ({ name: str(s.name), exam: nn(s.exam), marks: items.map((x, i) => nn((s.marks || [])[i])) })) };
+}
+const hasWork = () => AN.students.some((s) => !isEmptyRow(s)) || (!AN.preset && AN.items && AN.items.some((x) => x.mark !== null || x.skill));
+$('an_save').addEventListener('click', saveFile);
+$('an_open').addEventListener('click', () => $('an_file').click());
+$('an_file').addEventListener('change', async () => {
+  const f = $('an_file').files[0]; $('an_file').value = ''; if (!f) return;
+  if (hasWork() && DIRTY && !window.confirm('سيحل الملف محل العمل الحالي غير المحفوظ. هل تتابع؟')) return;
+  try { loadFile(await f.text()); DIRTY = false; anStep(!AN.section || !AN.teacher ? 1 : AN.items.length && AN.items.every((x) => okMark(x.mark)) ? 3 : 2); } catch (e) { say('an1_msg', 'bad', 'هذا ليس ملفًا محفوظًا من محلل النتائج.'); }
+});
+$('an_clear').addEventListener('click', () => { if (window.confirm('سيُمسح كل ما أدخلته في المحلل. هل تتابع؟')) { AN = newState(); DIRTY = false; SNAP = null; delete DATA.an; if (CLS === 'an') CLS = '6-3'; say('an_paste_msg', 'ok', ''); anStep(1); } });
+window.addEventListener('beforeunload', (ev) => { if (DIRTY && hasWork()) { ev.preventDefault(); ev.returnValue = ''; } });
+
+document.querySelectorAll('.tohome').forEach((b) => b.addEventListener('click', () => showView('home')));
+
+/* قسم بلا بيانات: جملة توضح السبب بدل جدول أو رسم فارغ */
+function paneNote(k, on, text) {
+  const p = document.querySelector(`#v-class [data-pane="${k}"]`); let m = p.querySelector('.pnote');
+  if (on && !m) { m = el('p', { className: 'pnote' }); p.append(m); }
+  if (m) { m.textContent = on ? text : ''; m.hidden = !on; }
+  p.querySelectorAll('.hint, .chart, .tw').forEach((e) => { e.style.display = on ? 'none' : ''; });
+}
+
+/* ---- الطباعة: كل الأقسام في تقرير واحد ---- */
+let PST = null;
+window.addEventListener('beforeprint', () => {
+  if (VIEW !== 'class' || !C().hasData) return;
+  const v = $('v-class'), ps = [...v.querySelectorAll('.pane')]; PST = ps.map((p) => p.hidden); ITEM = null;
+  document.body.classList.add('printing'); ps.forEach((p) => { p.hidden = false; }); v.style.width = '690px'; drawCharts();
+});
+window.addEventListener('afterprint', () => {
+  if (!PST) return; const v = $('v-class'); v.style.width = ''; document.body.classList.remove('printing');
+  [...v.querySelectorAll('.pane')].forEach((p, i) => { p.hidden = PST[i]; }); PST = null; drawCharts();
+});
+$('an_print').addEventListener('click', () => window.print());
+$('an_save2').addEventListener('click', saveFile);
 showView('home');
 </script>
 </body>
