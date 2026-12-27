@@ -222,6 +222,35 @@ ol { list-style-type: arabic-indic; }
 .priv { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
 @media (max-width: 560px) { .gt .nm { min-width: 140px; } .gscroll { scroll-padding-right: 150px; } }
 @media print { .printing .wrap, body.printing .wrap { padding: 0; } body.printing .wrap { max-width: 690px; margin: 0 auto; } .steps { display: none !important; } .printing .card { padding: 10px 14px; } .printing .head { margin-bottom: 4px; } .printing .take { font-size: 16px; margin: 4px 0 8px; } .printing .kpis { grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 0; } .printing .kpi .val { font-size: 23px; margin: 0; } .printing .kpi .lab, .printing .kpi .note { font-size: 10px; } .printing .hint { margin-bottom: 6px; font-size: 12px; } .printing .legend { margin-top: 2px; font-size: 11px; } .printing td, .printing th { padding: 2px 8px; line-height: 1.35; } .printing .pill { padding: 0 9px; font-size: 11px; line-height: 1.35; } .printing thead { display: table-header-group; } .printing [data-pane="k4"] .hint { display: none; } #an_tools { display: none !important; } .printing .card { box-shadow: none; } .printing .pane { break-inside: avoid; margin-bottom: 9px; } .printing #detail, .printing .homebtn { display: none; } .printing table { font-size: 12px; } .printing tr { break-inside: avoid; } @page { size: A4; margin: 12mm; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.cptools { margin: 0 0 14px; }
+@media print {
+  .cptools { display: none !important; }
+  .cprinting .pane { break-inside: auto; }
+  .cprinting .pane > .card { break-inside: avoid; }
+  .cprinting [data-pane="q5"] .cgrid3 { grid-template-columns: 1fr 1fr !important; }
+  .cprinting .topbar { margin: 4px 0 8px; }
+  .cprinting .ct { font-size: 16px !important; margin: 0 0 4px !important; break-after: avoid; }
+  .cprinting .ckey { margin: 0 0 6px; font-size: 12px; }
+  .cprinting .cgrid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cprinting [data-pane="c8"] .cgrid { grid-template-columns: 1fr 1fr; }
+  .cprinting [data-pane="c10"] .cgrid { grid-template-columns: 1fr 1fr; }
+  .cprinting .cgrid3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cprinting .ccard { padding: 8px 10px; }
+  .cprinting .ccard h3 { font-size: 14px; }
+  .cprinting .ccard .lab { font-size: 11px; }
+  .cprinting .cv { margin-top: 2px; } .cprinting .cv b { font-size: 19px; }
+  .cprinting .ccard .big { font-size: 20px; margin: 2px 0; }
+  .cprinting .cx { font-size: 12px; } .cprinting .cx i { width: 10px; height: 10px; }
+  .cprinting .lr { padding: 3px 0; } .cprinting .ln, .cprinting .lv { font-size: 12px; }
+  .cprinting .tr2 > div { height: 9px; } .cprinting .tr3 > div { height: 5px; }
+  .cprinting .sr { padding: 2px 0; } .cprinting .sn, .cprinting .sl b { font-size: 12px; } .cprinting .sl { margin-top: 2px; }
+  .cprinting .ir { padding: 2px 0; font-size: 11.5px; } .cprinting .ib { gap: 2px; }
+  .cprinting .rr { margin-top: 4px; } .cprinting .rr b { font-size: 18px; }
+  .cprinting .vscroll { overflow: visible; } .cprinting .vch { min-width: 0; gap: 1px; padding-top: 4px; }
+  .cprinting .vp { gap: 1px; padding: 0 1px; } .cprinting .vb, .cprinting .vb > div { width: 8px; } .cprinting .vb span { font-size: 9px; } .cprinting .vx { font-size: 10px; margin-top: 2px; }
+  .cprinting .cline { font-size: 12px; margin-top: 6px; }
+  .cprinting .tw { overflow: visible; margin-top: 6px !important; }
+}
 .bks { display: flex; flex-wrap: wrap; gap: 8px; }
 .tohome { font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--tone); background: var(--panel); color: var(--tone); border-radius: 10px; padding: 8px 16px; }
 .tohome:hover, .tohome:focus-visible { background: var(--tone); color: #fff; outline: none; }
@@ -422,6 +451,7 @@ ol { list-style-type: arabic-indic; }
   <div class="view tc12" id="v-cmp12" hidden>
     <div class="stripe"></div>
     <div class="topbar"><h2>المقارنة بين الصفين</h2><div class="bks"><button type="button" class="back">رجوع إلى صفحة الصف السادس</button><button type="button" class="tohome">الصفحة الرئيسية</button></div></div>
+    <div class="acts cptools"><button type="button" class="btn main cprint">طباعة التقرير أو حفظه PDF</button><span class="phint">في نافذة الطباعة: اختر A4، وأزل علامة Headers and footers</span></div>
     <nav class="map" aria-label="أقسام المقارنة"><button type="button" data-go="c1"><b>١</b> الخلاصة</button><button type="button" data-go="c2"><b>٢</b> المستويات</button><button type="button" data-go="c3"><b>٣</b> توزيع الدرجات</button><button type="button" data-go="c4"><b>٤</b> المهارات</button><button type="button" data-go="c5"><b>٥</b> المفردات ١ – ١٧</button><button type="button" data-go="c6"><b>٦</b> المفردات ١٨ – ٣٣</button><button type="button" data-go="c7"><b>٧</b> الأهداف</button><button type="button" data-go="c8"><b>٨</b> جودة الامتحان</button><button type="button" data-go="c9"><b>٩</b> العلاج</button><button type="button" data-go="c10"><b>١٠</b> المجيدون</button><button type="button" data-go="c11"><b>١١</b> جدول الفروق</button></nav>
     <p class="pick">اختر قسمًا من الخريطة لعرضه.</p>
 <section class="pane cmp" data-pane="c1" hidden><div class="card"><h2 class="ct">السادس&nbsp;/&nbsp;١ أعلى في المتوسط والوسيط ونسبة النجاح</h2><p class="ckey"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span></p><div class="cgrid"><div class="card ccard"><div class="lab">متوسط درجات الصف (من ٤٠)</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#5E3B94">٢٦٫٩</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#2E7041">٢٣٫٧</b></div></div><div class="card ccard"><div class="lab">نسبة النجاح (المستويات أ – د)</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#5E3B94">٧٧٫٨٪</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#2E7041">٦٠٫٠٪</b></div></div><div class="card ccard"><div class="lab">الوسيط: نصف الطلبة فوقه</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#5E3B94">٢٩٫٠</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#2E7041">٢٥٫٠</b></div></div><div class="card ccard"><div class="lab">مفردات ضعيفة (إتقان أقل من ٥٠٪)</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#C62828">٩</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#C62828">١١</b></div></div></div><p class=hint style=margin-top:12px>شمل التحليل ٣٦ طالبًا في السادس&nbsp;/&nbsp;١ و٣٥ طالبًا في السادس&nbsp;/&nbsp;٢. أعلى درجة ٣٨ و٤٠، وأدنى درجة ٦ و٩.</p></div></section>
@@ -440,6 +470,7 @@ ol { list-style-type: arabic-indic; }
   <div class="view tc4" id="v-cmp4" hidden>
     <div class="stripe"></div>
     <div class="topbar"><h2>مقارنة الصفوف الأربعة</h2><div class="bks"><button type="button" class="back">رجوع إلى صفحة الصف السادس</button><button type="button" class="tohome">الصفحة الرئيسية</button></div></div>
+    <div class="acts cptools"><button type="button" class="btn main cprint">طباعة التقرير أو حفظه PDF</button><span class="phint">في نافذة الطباعة: اختر A4، وأزل علامة Headers and footers</span></div>
     <nav class="map" aria-label="أقسام مقارنة الصفوف الأربعة"><button type="button" data-go="q1"><b>١</b> الخلاصة</button><button type="button" data-go="q2"><b>٢</b> المستويات</button><button type="button" data-go="q3"><b>٣</b> إتقان المفردات</button><button type="button" data-go="q4"><b>٤</b> المفردات الضعيفة المشتركة</button><button type="button" data-go="q5"><b>٥</b> المستوى المعرفي والمحور</button></nav>
     <p class="pick">اختر قسمًا من الخريطة لعرضه.</p>
 <section class="pane cmp" data-pane="q1" hidden><div class="card"><h2 class="ct">الخلاصة</h2><div class="cgrid"><div class="card ccard"><div class="lab">عدد الطلبة المشمولين في التحليل</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#5E3B94">٣٦</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#2E7041">٣٥</b></div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#1F4E79">٣٦</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#B4591A">٣٥</b></div></div><div class="card ccard"><div class="lab">متوسط درجات الصف (من ٤٠)</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#5E3B94">٢٦٫٩</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#2E7041">٢٣٫٧</b></div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#1F4E79">٢٩٫١</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#B4591A">٣٠٫٧</b></div></div><div class="card ccard"><div class="lab">الوسيط: نصف الطلبة فوقه</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#5E3B94">٢٩٫٠</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#2E7041">٢٥٫٠</b></div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#1F4E79">٣٢٫٠</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#B4591A">٣١٫٠</b></div></div><div class="card ccard"><div class="lab">نسبة النجاح (المستويات أ – د)</div><div class="cv"><span class="cx"><i style="background:#5E3B94"></i>السادس&nbsp;/&nbsp;١</span><b style="color:#5E3B94">٧٧٫٨٪</b></div><div class="cv"><span class="cx"><i style="background:#5FAE6E"></i>السادس&nbsp;/&nbsp;٢</span><b style="color:#2E7041">٦٠٫٠٪</b></div><div class="cv"><span class="cx"><i style="background:#1F4E79"></i>السادس&nbsp;/&nbsp;٣</span><b style="color:#1F4E79">٨٣٫٣٪</b></div><div class="cv"><span class="cx"><i style="background:#E8964A"></i>السادس&nbsp;/&nbsp;٤</span><b style="color:#B4591A">٩١٫٤٪</b></div></div></div></div></section>
@@ -452,6 +483,7 @@ ol { list-style-type: arabic-indic; }
   <div class="view tc" id="v-cmp" hidden>
     <div class="stripe"></div>
     <div class="topbar"><h2>المقارنة بين الصفين</h2><div class="bks"><button type="button" class="back">رجوع إلى صفحة الصف السادس</button><button type="button" class="tohome">الصفحة الرئيسية</button></div></div>
+    <div class="acts cptools"><button type="button" class="btn main cprint">طباعة التقرير أو حفظه PDF</button><span class="phint">في نافذة الطباعة: اختر A4، وأزل علامة Headers and footers</span></div>
     <nav class="map" aria-label="أقسام المقارنة"><button type="button" data-go="c1"><b>١</b> الخلاصة</button><button type="button" data-go="c2"><b>٢</b> المستويات</button><button type="button" data-go="c3"><b>٣</b> توزيع الدرجات</button><button type="button" data-go="c4"><b>٤</b> المهارات</button><button type="button" data-go="c5"><b>٥</b> المفردات ١ – ١٧</button><button type="button" data-go="c6"><b>٦</b> المفردات ١٨ – ٣٣</button><button type="button" data-go="c7"><b>٧</b> الأهداف</button><button type="button" data-go="c8"><b>٨</b> جودة الامتحان</button><button type="button" data-go="c9"><b>٩</b> العلاج</button><button type="button" data-go="c10"><b>١٠</b> المجيدون</button><button type="button" data-go="c11"><b>١١</b> جدول الفروق</button></nav>
     <div class="pick"><p>اختر قسمًا من الخريطة لعرضه.</p>
       <div class="card vbox"><h2>شاهد المقارنة في دقيقة ونصف</h2>
@@ -599,7 +631,7 @@ function drawTables() {
 
 function drawCompare(p, q, hintId, tbId) {
   const a = DATA[p], b = DATA[q];
-  $(hintId).textContent = a.hasData && b.hasData ? `الفرق = ${a.label} ناقص ${b.label}` : 'تكتمل المقارنة عندما تُدخل درجات الصفين. الصف الذي لم تُدخل درجاته يظهر بشرطة.';
+  $(hintId).textContent = a.hasData && b.hasData ? `الفرق = ${ar(a.label)} ناقص ${ar(b.label)}` : 'تكتمل المقارنة عندما تُدخل درجات الصفين. الصف الذي لم تُدخل درجاته يظهر بشرطة.';
   const tb = $(tbId); tb.replaceChildren();
   const line = (label, x, y, f, r) => { const ok = x !== null && x !== undefined && y !== null && y !== undefined; const d = ok ? Math.round((r(x) - r(y)) * 1e9) / 1e9 : null; tb.append(el('tr', {}, el('td', { textContent: label }), el('td', { textContent: f(x) }), el('td', { textContent: f(y) }), el('td', { textContent: d === null ? '—' : (d > 0 ? '+' : d < 0 ? '−' : '') + f(Math.abs(d)) }))); };
   const rn = (k) => (v) => Math.round(v * 10 ** k) / 10 ** k;
@@ -622,7 +654,7 @@ function showView(v) {
   if (v === 'an') { $('sub').textContent = 'مادة الرياضيات'; anStep(CLS === 'an' && AN.items ? 3 : 1); }
   if (v === 'cmp') { $('sub').textContent = `الفصل الدراسي ${DATA['6-3'].semester} – العام الدراسي ${DATA['6-3'].year} – إعداد: ${DATA['6-3'].teacher}`; drawCompare('6-3', '6-4', 'cmp_hint', 'compare'); }
   if (v === 'cmp12') { $('sub').textContent = `الفصل الدراسي ${DATA['6-1'].semester} – العام الدراسي ${DATA['6-1'].year} – معلم المادة: ${DATA['6-1'].teacher}`; drawCompare('6-1', '6-2', 'cmp12_hint', 'compare12'); }
-  if (v === 'cmp4') $('sub').textContent = `الفصل الدراسي ${DATA['6-1'].semester} – العام الدراسي ${DATA['6-1'].year}`;
+  if (v === 'cmp4') $('sub').textContent = `الفصل الدراسي ${DATA['6-3'].semester} – العام الدراسي ${DATA['6-3'].year} – إعداد: ${DATA['6-3'].teacher}`;
   window.scrollTo(0, 0);
 }
 function openClass(cls) {
@@ -1090,6 +1122,21 @@ window.addEventListener('afterprint', () => {
   [...v.querySelectorAll('.pane')].forEach((p, i) => { p.hidden = PST[i]; }); PST = null; drawCharts();
 });
 $('an_print').addEventListener('click', () => window.print());
+
+/* ---- طباعة صفحات المقارنة: كل الأقسام في تقرير واحد ---- */
+const CMPT = { cmp: 'المقارنة بين السادس / ٣ والسادس / ٤', cmp12: 'المقارنة بين السادس / ١ والسادس / ٢', cmp4: 'مقارنة الصفوف الأربعة' };
+let CST = null;
+window.addEventListener('beforeprint', () => {
+  if (!CMPT[VIEW] || CST) return;
+  const v = $('v-' + VIEW); CST = [...v.querySelectorAll('.pane')].map((p) => [p, p.hidden]);
+  CST.forEach(([p]) => { p.hidden = false; }); document.body.classList.add('printing', 'cprinting'); v.style.width = '690px';
+  PNUM.textContent = `@page { @bottom-center { content: "${cssText(CMPT[VIEW])} – صفحة " counter(page, arabic-indic) " من " counter(pages, arabic-indic); direction: rtl; font: 600 10px "Segoe UI", Tahoma, Arial, sans-serif; color: #5B6472; } }`;
+});
+window.addEventListener('afterprint', () => {
+  if (!CST) return; PNUM.textContent = ''; CST[0][0].closest('.view').style.width = ''; document.body.classList.remove('printing', 'cprinting');
+  CST.forEach(([p, h]) => { p.hidden = h; }); CST = null;
+});
+document.querySelectorAll('.cprint').forEach((b) => b.addEventListener('click', () => window.print()));
 $('an_save2').addEventListener('click', saveFile);
 
 /* ---- الحفظ الآلي الاختياري: آخر شعبة فقط، في هذا الجهاز فقط ---- */
