@@ -440,7 +440,7 @@ ol { list-style-type: arabic-indic; }
         <div class="gscroll"><table class="gt" id="an_grid"></table></div>
         <div class="acts"><button type="button" class="btn" id="an_more">إضافة ٥ أسطر</button></div>
         <div class="msg" id="an3_msg" role="alert"></div>
-        <div class="acts"><button type="button" class="btn main" id="an_run">حلّل النتائج</button><button type="button" class="btn" id="an3_back">السابق</button><button type="button" class="btn" id="an_save">حفظ العمل في ملف</button><button type="button" class="btn" id="an_clear">مسح البيانات</button></div>
+        <div class="acts"><button type="button" class="btn main" id="an_run">حلّل النتائج</button><button type="button" class="btn" id="an3_back">السابق</button><button type="button" class="btn" id="an_save">حفظ العمل في ملف</button><button type="button" class="btn" id="an_copy">نسخ الدرجات إلى Excel</button><button type="button" class="btn" id="an_clear">مسح البيانات</button></div>
         <p class="priv">ملف الحفظ فيه أسماء الطلبة ودرجاتهم، فاحفظه في مكان خاص بك.</p>
       </section>
     </div>
@@ -1251,6 +1251,18 @@ function loadFile(text) {
 }
 const hasWork = () => AN.students.some((s) => !isEmptyRow(s)) || (!AN.preset && AN.items && AN.items.some((x) => x.mark !== null || x.skill));
 $('an_save').addEventListener('click', saveFile);
+/* نسخ الدرجات إلى Excel: الاسم، درجة الامتحان، ثم درجات المفردات، بأرقام 0123 */
+const xl = (v) => { const t = v === null || v === undefined ? '' : typeof v === 'number' ? String(v) : clean(v); return /^[=+\-@"]/.test(t) ? t.replace(/^[=+\-@"]+\s*/, '') : t; };
+const gradesText = () => [['اسم الطالب', 'درجة الامتحان', ...AN.items.map((x, i) => 'م' + (i + 1))], ...AN.students.filter((s) => !isEmptyRow(s)).map((s) => [s.name, s.exam, ...s.marks])].map((r) => r.map(xl).join('\t')).join('\r\n');
+$('an_copy').addEventListener('click', async () => {
+  const n = AN.students.filter((s) => !isEmptyRow(s)).length; if (!n) { say('an3_msg', 'bad', 'لا توجد درجات لنسخها.'); return; }
+  const t = gradesText(); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const a = el('textarea', { value: t, readOnly: true }); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, t.length);
+    try { ok = document.execCommand('copy'); } catch (e2) { /* النسخ غير متاح */ } a.remove(); $('an_copy').focus({ preventScroll: true });
+  }
+  say('an3_msg', ok ? 'ok' : 'bad', ok ? `نُسخت درجات ${nStud(n)}. افتح Excel وقف على خانة فارغة ثم الصق.` : 'لم يُنسخ شيء: المتصفح منع النسخ. جرّب من متصفح Chrome.');
+});
 $('an_open').addEventListener('click', () => $('an_file').click());
 $('an_file').addEventListener('change', async () => {
   const f = $('an_file').files[0]; $('an_file').value = ''; if (!f) return;
